@@ -6,13 +6,19 @@ Fecha: 2026-10-30. Estado: propuesta de diseño del primer recorrido Cellar–Bl
 
 Conservar el contexto desde la preparación de una propuesta hasta su ingreso como idea y eventual preparación como proyecto, con procedencia explícita, identidad estable desde el registro y una fuente canónica por dato. Este documento define la información; [el recorrido de Blends](https://github.com/denispaiva/blends/blob/main/docs/idea-to-project.md) define el proceso del tramo de idea y la [matriz](https://github.com/denispaiva/vcx/blob/main/docs/architecture/responsibility-matrix.md#1-método-y-conducción) el reparto entre método y conducción.
 
+## Relación con contratos y conformidad
+
+Este documento es la fuente de la información conceptual y de su aparición progresiva. La [especificación aprobada](./superpowers/specs/2026-12-13-storage-independent-contracts-design.md) es la fuente de la semántica de operaciones, resultados, errores e invariantes. El [diseño de evidencia](./storage-independent-conformance.md) define los niveles y requisitos para evaluar conformidad y portabilidad.
+
+Enlazar esas fuentes no adopta una tecnología ni convierte una propuesta en control ejecutable. Si aparece una contradicción, se corrige en la fuente propietaria del dato, comportamiento o evidencia y las demás conservan el enlace; no se sincronizan mediante copias editables.
+
 ## Antes de ser una idea registrada
 
 El [ingreso previo](https://github.com/denispaiva/blends/blob/main/docs/idea-intake.md) prepara una propuesta con `/idea`, preguntas asesinas, un documento Markdown revisado por el humano y un reporte del consejo. Solo la confirmación humana posterior al reporte habilita su registro como idea. Es un requisito expresado por el usuario, no un cambio aplicado al sistema existente.
 
 El ámbito de preparación conserva `submissionId`, fuentes, revisiones del documento, OK de envío, reporte y decisión de ingreso. No es una entrada activa del portfolio y no tiene todavía estado `registered`, `archived` o `deferred` del ciclo de iniciativas. Puede estar asociado a un destino propuesto, sin exigir que ya exista una instancia configurada para preparar el documento. Custodiar esa preparación no la admite.
 
-Al admitir la propuesta se asigna o confirma `initiativeId` en el Cellar elegido y se conserva su relación con `submissionId`. A partir del registro, esa identidad de iniciativa permanece en todo el ciclo. El documento preparado se transfiere o reclasifica como fuente activa con su historia, sin mantener otro borrador editable paralelo. El formato del ámbito de entrada y su retención siguen siendo decisiones de implementación pendientes.
+Al admitir la propuesta, Cellar asigna `initiativeId` dentro de `cellarId` al registrar, o confirma una reserva propia válida, y conserva su relación con `submissionId`. A partir del registro, esa identidad de iniciativa permanece en todo el ciclo. El documento preparado se transfiere o reclasifica como fuente activa con su historia, sin mantener otro borrador editable paralelo. El formato del ID, el mecanismo de reserva, el ámbito de entrada y su retención siguen siendo decisiones de implementación pendientes.
 
 ## Qué corresponde a cada nivel
 
@@ -76,8 +82,10 @@ Cada evidencia registra identidad, origen, fecha, autor o productor, ubicación,
 
 ## Lectura, actualización y custodia
 
-Cellar expone lectura por identidad y revisión, actualización autorizada y referencias verificables. Debe comprobar pertenencia al ámbito, permisos, integridad referencial y conflictos de revisión. Blends aplica el proceso y sus compuertas del tramo de idea a través de esa interfaz, y Cellar conduce el tramo de proyecto por la misma interfaz; el acceso directo a almacenamiento no debe convertirse en un canal alternativo que eluda la autoridad adoptada.
+Cellar expone lectura por identidad y revisión, actualización autorizada y referencias verificables. Debe comprobar pertenencia al ámbito, permisos, integridad referencial y conflictos de revisión. La [especificación de contratos](./superpowers/specs/2026-12-13-storage-independent-contracts-design.md) define el comportamiento observable de esas operaciones sin fijar almacenamiento o transporte. Blends aplica el proceso y sus compuertas del tramo de idea a través de esa interfaz, y Cellar conduce el tramo de proyecto por la misma interfaz; el acceso directo a almacenamiento no debe convertirse en un canal alternativo que eluda la autoridad adoptada.
 
 La preparación de proyecto debe poder completarse o recuperarse sin publicar dos seguimientos activos: [el recorrido](https://github.com/denispaiva/blends/blob/main/docs/idea-to-project.md) fija el resultado y el tratamiento de interrupciones. Este corte no selecciona backend, protocolo, librería o formato persistente.
+
+El [diseño de evidencia de conformidad](./storage-independent-conformance.md) establece qué resultados y límites deberán conservar futuras evaluaciones. Su existencia no demuestra permisos, aislamiento, recuperación o portabilidad ejecutables.
 
 El respaldo de un Cellar real deberá incluir sus almacenamientos declarados, incluso otras ramas o servicios. Este modelo no descarga bases operativas ni conserva secretos o locks de procesos como memoria del portfolio.
