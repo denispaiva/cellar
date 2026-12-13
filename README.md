@@ -55,6 +55,7 @@ Uso manual: copiar solo la plantilla requerida al destino que se haya acordado, 
 - El [recorrido sintético](docs/examples/synthetic-journey/README.md) comprobó la representación documental de sus 28 campos conceptuales y motivó la alineación de la plantilla general.
 - La [especificación de contratos](docs/superpowers/specs/2026-12-13-storage-independent-contracts-design.md) fija semántica aprobada, todavía no ejecutable.
 - El [diseño de evidencia de conformidad](docs/storage-independent-conformance.md) define qué podría sustentar futuras afirmaciones; no implementa pruebas ni adaptadores.
+- [VCX-D089](https://github.com/denispaiva/vcx/blob/973de21dc1c3a32b6549b975e59d3d641b195ef5/docs/decisions/README.md) resolvió documentalmente el gobierno conceptual de custodia, competencias y contrato público; no implementó sus mecanismos.
 
 La propuesta de idea usa su plantilla específica durante el [ingreso](https://github.com/denispaiva/blends/blob/main/docs/idea-intake.md). El registro en Cellar ocurre después de revisar el reporte del consejo y recibir la confirmación humana; un borrador aún no aceptado no figura como iniciativa activa, aunque se custodie, y puede prepararse sin haber elegido todavía la instancia de destino.
 
@@ -75,7 +76,8 @@ Para trabajar: leer este documento y [AGENTS.md](AGENTS.md). Consultar [interope
 | Evidencia de conformidad y portabilidad | [Diseño de evidencia](docs/storage-independent-conformance.md), propuesto y no implementado |
 | Material utilizable hoy | Plantillas manuales enlazadas arriba y [caso sintético](docs/examples/synthetic-journey/README.md); su cobertura es documental, no un esquema ejecutable |
 | Interfaces y responsabilidades | [Interoperabilidad](https://github.com/denispaiva/vcx/blob/main/docs/architecture/interoperability.md) y [matriz](https://github.com/denispaiva/vcx/blob/main/docs/architecture/responsibility-matrix.md), propuestas compartidas |
-| Autoridad y asuntos abiertos | [Decisiones](https://github.com/denispaiva/vcx/blob/main/docs/decisions/README.md); no hay todavía una instancia propietaria de su seguimiento |
+| Gobierno conceptual de custodia, competencias y contrato público | [VCX-D089 en la revisión `973de21dc1c3a32b6549b975e59d3d641b195ef5`](https://github.com/denispaiva/vcx/blob/973de21dc1c3a32b6549b975e59d3d641b195ef5/docs/decisions/README.md); la decisión no implementa controles ni elige una instancia |
+| Autoridad y asuntos abiertos restantes | [Decisiones](https://github.com/denispaiva/vcx/blob/main/docs/decisions/README.md); no hay todavía una instancia propietaria de su seguimiento |
 | Trabajo documental de esta etapa | [Plan de curación](https://github.com/denispaiva/vcx/blob/main/docs/superpowers/plans/2026-10-30-blends-cellar-curation.md); su evidencia se conserva en el [reporte](https://github.com/denispaiva/vcx/blob/main/docs/superpowers/reports/2026-10-30-blends-cellar-curation.md) |
 | Validación del modelo mínimo | [Diseño](docs/superpowers/specs/2026-12-12-synthetic-journey-design.md), [plan](docs/superpowers/plans/2026-12-12-synthetic-journey.md) y [matriz de cobertura](docs/examples/synthetic-journey/coverage.md) locales |
 
@@ -87,7 +89,7 @@ La autoridad sobre propósito y decisiones concretas debe asignarse explícitame
 
 El [caso sintético](docs/examples/synthetic-journey/README.md) representa identidad estable, procedencia, revisiones, decisiones y referencias de ingreso y graduación, separando ciclo de vida y estado de trabajo. La [matriz](docs/examples/synthetic-journey/coverage.md) conserva las brechas de la línea base, su cobertura final y los límites de lo demostrado. La especificación semántica posterior establece el comportamiento esperado sin elegir almacenamiento o transporte.
 
-El próximo paso documental es revisar conjuntamente esta definición, la especificación y el diseño de evidencia. Cualquier prueba ejecutable permanece bloqueada por los gates humanos y tecnológicos de conformidad; no se han elegido backend, protocolo, esquema, CLI, proveedor, primera instancia ni adaptador. El código de cada proyecto vive en su propio repositorio, según VCX-D029; las decisiones sobre primera instancia y propiedad canónica se mantienen en el registro compartido, sin listas de estado paralelas.
+El próximo paso documental es revisar conjuntamente esta definición, la especificación y el diseño de evidencia. H-01, H-02 y H-03 están resueltos documentalmente por VCX-D089, sin controles ejecutables; H-04, T-01 y T-02 permanecen pendientes y bloquean cualquier plan ejecutable. No se han elegido backend, protocolo, esquema, CLI, proveedor, primera instancia ni adaptador. El código de cada proyecto vive en su propio repositorio, según VCX-D029; las decisiones sobre primera instancia y propiedad canónica se mantienen en el registro compartido, sin listas de estado paralelas.
 
 ## Licencia
 
