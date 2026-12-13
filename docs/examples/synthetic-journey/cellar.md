@@ -2,6 +2,8 @@
 
 **Caso completamente ficticio; no representa una instancia ni una autorización real.** Este documento instancia la plantilla de Cellar solo para validar su cobertura. Sus referencias de almacenamiento, acceso y recuperación son declaraciones documentales, no mecanismos implementados.
 
+Revisión documental del caso: `cellar-r1`.
+
 | Campo | Valor | Significado |
 |---|---|---|
 | `cellarId` | `synthetic-cellar-001` | Identidad estable de esta instancia ficticia |

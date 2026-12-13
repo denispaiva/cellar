@@ -49,7 +49,7 @@ No existen contratos, suscripciones, créditos, promociones ni consumo real. Las
 | Dimensión | Valor | Estado y fuente |
 |---|---:|---|
 | Presupuesto propuesto | 10 UMS | `scenario-manual-r1` más margen sintético de 2 UMS |
-| Presupuesto aprobado | Máximo 10 UMS | `budget-decision-001`, solo para la exploración ficticia y `synthetic-period-001` |
+| Presupuesto aprobado | Máximo 10 UMS | Vista derivada de [`budget-decision-001`](./README.md#budget-decision-001) |
 | Proyección | 8 UMS | Estimación de `scenario-manual-r1`; no es gasto |
 | Gasto real | no incurrido ni conciliado | No existe ledger, factura o fuente de billing porque el caso no opera |
 
@@ -57,11 +57,11 @@ La alternativa de 24 UMS no fue autorizada. La admisión previa de la idea tampo
 
 ## Límites, alertas y recuperación
 
-`budget-decision-001` documenta un máximo ficticio de 10 UMS y exige pausar antes de ampliar alcance. Una alerta documental al 75 % facilita revisión, pero **no es un límite duro** ni demuestra bloqueo técnico. No existe compromiso que cancelar; si una operación real se diseñara después, debería definir autoridad, idempotencia, conciliación y salida.
+[`budget-decision-001`](./README.md#budget-decision-001) documenta el límite y la condición de pausa. Una alerta documental al 75 % facilita revisión, pero **no es un límite duro** ni demuestra bloqueo técnico. No existe compromiso que cancelar; si una operación real se diseñara después, debería definir autoridad, idempotencia, conciliación y salida.
 
 ## Revisión y decisión humana
 
-`budget-decision-001` fue emitida en el caso por `synthetic-role-portfolio-owner` sobre `reference-architecture-r1`, `scenario-manual-r1` y `finops-r1`. Autoriza como máximo 10 UMS durante `synthetic-period-001` para exploración y no autoriza el prototipo, otra fase, dinero real ni una ampliación automática.
+La fuente canónica es [`budget-decision-001`](./README.md#budget-decision-001). Esta sección solo presenta la vista FinOps de su escenario, período y límite; una corrección se realiza en la decisión y luego se vuelve a derivar aquí.
 
 ## Pendientes y próxima revisión
 

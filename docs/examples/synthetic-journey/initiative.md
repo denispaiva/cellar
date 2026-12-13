@@ -8,10 +8,10 @@
 |---|---|---|
 | `initiativeId` | `synthetic-initiative-001` | Identidad estable; es la misma asignada al admitir la propuesta |
 | `displayName` | Título de este documento | Nombre visible «Rutas frescas»; cambiarlo no modifica la identidad |
-| `kind` | `project` | Resultado de `graduation-decision-001` |
+| `kind` | `project` | Resultado de [`graduation-decision-001`](./README.md#graduation-decision-001) |
 | `cellarId` | `synthetic-cellar-001` | Portfolio ficticio propietario |
 | `ownerRef` | `synthetic-role-portfolio-owner` | Responsable del propósito y las decisiones previas conservado en la historia |
-| `productOwnerRef` | `synthetic-role-product-owner` | PO asignado por `graduation-decision-001`; coexiste con `ownerRef` |
+| `productOwnerRef` | `synthetic-role-product-owner` | PO asignado por [`graduation-decision-001`](./README.md#graduation-decision-001); coexiste con `ownerRef` |
 | `lifecycleState` | `graduated` | Estado del ciclo; no es el estado del trabajo planificado |
 | `revisionRef` | `initiative-r4` | Revisión activa del contexto sintético |
 | `codeRef` | No existe | El caso no crea ni presupone un repositorio de código |
@@ -23,8 +23,8 @@
 | `captureRef` | `capture-r1`, conservada en [`proposal.md#explicación-original`](./proposal.md#explicación-original) |
 | `submissionRef` | `synthetic-submission-001` en [`proposal.md`](./proposal.md) |
 | `ideaDocumentRef` | [`proposal.md`](./proposal.md), revisión `proposal-r1` |
-| `councilReportRef` | `council-report-001` en [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso) |
-| `admissionDecisionRef` | `admission-decision-001` en [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso) |
+| `councilReportRef` | [`council-report-001`](./README.md#council-report-001) |
+| `admissionDecisionRef` | [`admission-decision-001`](./README.md#admission-decision-001) |
 
 Estas referencias conservan captura, preparación, asesoría y admisión sin copiar su contenido como otra fuente editable.
 
@@ -42,9 +42,9 @@ El caso considera peatones y custodios de información ficticios. El alcance del
 
 ## Contexto de entrada
 
-La propuesta ingresó como «Mapa de sombra peatonal» mediante `admission-decision-001` y conservó `synthetic-initiative-001`. `graduation-decision-001` evaluó `initiative-r3`, asignó `synthetic-role-product-owner` y autorizó publicar `initiative-r4` con el nombre visible «Rutas frescas». El renombre, el cambio de tipo y la ubicación de este archivo no alteran su identidad.
+La propuesta ingresó como «Mapa de sombra peatonal» mediante [`admission-decision-001`](./README.md#admission-decision-001) y conservó `synthetic-initiative-001`. Según [`graduation-decision-001`](./README.md#graduation-decision-001), `initiative-r4` publica el nombre visible «Rutas frescas» y asigna el PO sin alterar identidad ni borrar al responsable inicial.
 
-La planificación ficticia está en `planning-r1` con estado de trabajo `planned`. Ese estado no reemplaza el antecedente de ciclo `graduated`. El corte y la reanudación se describen en el [registro del caso](./README.md#interrupción-y-reanudación); no constituyen recuperación ejecutable.
+La planificación ficticia y su estado de trabajo tienen una única fuente en [`planning-r1`](./README.md#planificación-sintética). `lifecycleState` no copia ese estado. El corte y la reanudación se describen en el [registro del caso](./README.md#interrupción-y-reanudación); no constituyen recuperación ejecutable.
 
 ## Preparación y evolución
 
@@ -52,10 +52,10 @@ La planificación ficticia está en `planning-r1` con estado de trabajo `planned
 |---|---|
 | `referenceArchitectureRef` | `reference-architecture-r1` en [`finops.md#base-y-revisiones`](./finops.md#base-y-revisiones) |
 | `finopsRef` | [`finops.md`](./finops.md), revisión `finops-r1` |
-| `budgetDecisionRef` | `budget-decision-001` en [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso) |
-| `workStatusRef` | `planning-r1`, estado `planned`, localizado por [`README.md#recorrido`](./README.md#recorrido) |
-| `explorationRef` | `exploration-record-001`, localizado por [`README.md#recorrido`](./README.md#recorrido) |
-| `definitionRef` | `definition-r1`, localizado por [`README.md#recorrido`](./README.md#recorrido) |
+| `budgetDecisionRef` | [`budget-decision-001`](./README.md#budget-decision-001) |
+| `workStatusRef` | [`README.md#planificación-sintética`](./README.md#planificación-sintética) |
+| `explorationRef` | [`README.md#exploración-sintética`](./README.md#exploración-sintética) |
+| `definitionRef` | [`README.md#definición-sintética`](./README.md#definición-sintética) |
 
 Arquitectura, estimación y presupuesto no cambian por sí solos el ciclo. `workStatusRef` referencia el estado de planificación sin copiarlo como otro estado editable.
 
@@ -63,10 +63,10 @@ Arquitectura, estimación y presupuesto no cambian por sí solos el ciclo. `work
 
 | Campo | Referencia canónica |
 |---|---|
-| `planningRef` | `planning-r1`, localizado por el [registro del recorrido](./README.md#recorrido) |
+| `planningRef` | [`README.md#planificación-sintética`](./README.md#planificación-sintética) |
 | `backlogRef` | No aplica todavía; no se crea un archivo vacío |
 | `decisionRefs` | [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso) |
-| `evidenceRefs` | `gate-evidence-001` en [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso) |
+| `evidenceRefs` | [`gate-evidence-001`](./README.md#gate-evidence-001) |
 | `handoffRef` | [`README.md#interrupción-y-reanudación`](./README.md#interrupción-y-reanudación) |
 | `governanceRef` | [`cellar.md`](./cellar.md); no hay perfil ejecutable adoptado |
 

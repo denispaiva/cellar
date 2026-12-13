@@ -46,14 +46,14 @@ Las tres preguntas fueron confirmadas por el autor ficticio para `proposal-r1`; 
 
 ## Revisión humana y envío al consejo
 
-`send-decision-001` registra el OK ficticio para enviar exactamente `proposal-r1` al consejo. No autoriza su ingreso al portfolio, exploración, gasto ni graduación. Su registro canónico está en [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso).
+[`send-decision-001`](./README.md#send-decision-001) registra el OK ficticio para enviar exactamente `proposal-r1` al consejo. No autoriza su ingreso al portfolio, exploración, gasto ni graduación.
 
 ## Consejo y decisión de ingreso
 
 | Referencia | Valor |
 |---|---|
-| Reporte y revisión de entrada analizada | `council-report-001`, sobre `proposal-r1` |
-| Decisión humana posterior al reporte | `admission-decision-001`, emitida por `synthetic-role-portfolio-owner` después de revisar `council-report-001` |
+| Reporte y revisión de entrada analizada | [`council-report-001`](./README.md#council-report-001), sobre `proposal-r1` |
+| Decisión humana posterior al reporte | [`admission-decision-001`](./README.md#admission-decision-001), emitida después de revisar el reporte |
 
 El reporte es asesoría ficticia; la admisión es una decisión distinta y no autoriza exploración ni gasto.
 

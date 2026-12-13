@@ -6,6 +6,12 @@
 
 El caso sigue una propuesta ficticia para identificar tramos peatonales con sombra y comparar rutas. Permite comprobar continuidad desde su preparación hasta su graduación como proyecto, sin afirmar que el problema, la solución o sus resultados existan en el mundo real.
 
+| Metadato de validación | Valor |
+|---|---|
+| `caseRevision` | `synthetic-case-r2` |
+| `baselineCoverageCommit` | `d792f73` |
+| `alignedTemplateCommit` | `6768c23` |
+
 ## Línea base y procedencia
 
 Las revisiones fijan la base reproducible evaluada. Una fotografía externa no equivale a adoptar su contenido ni otorga a Cellar autoridad para modificarlo.
@@ -42,7 +48,49 @@ El cambio de nombre visible no cambia la pareja de identidad `synthetic-cellar-0
 7. **Exploración.** `budget-decision-001` autoriza un alcance ficticio y acotado. `initiative-r2` pasa a `exploring` y referencia `exploration-record-001`.
 8. **Gate.** `definition-r1` y `gate-evidence-001` permiten publicar `initiative-r3` como `gate-ready`; esa preparación no la convierte por sí sola en proyecto.
 9. **Graduación.** `graduation-decision-001` evalúa `initiative-r3`, conserva la identidad, asigna `synthetic-role-product-owner` y autoriza `kind=project` con `lifecycleState=graduated`.
-10. **Conducción.** `initiative-r4` es la revisión activa y referencia `planning-r1`, cuyo estado de trabajo es `planned`; `graduated` sigue siendo el antecedente del ciclo de vida.
+10. **Conducción.** `initiative-r4` es la revisión activa y referencia [`planning-r1`](#planificación-sintética); `graduated` sigue siendo el antecedente del ciclo de vida.
+
+## Exploración sintética
+
+`exploration-record-001` pertenece a `initiative-r2` y registra solo resultados inventados para comprobar el recorrido.
+
+- **Alcance autorizado:** `budget-decision-001` limita la exploración a `scenario-manual-r1`, `synthetic-period-001` y 10 UMS; no autoriza el prototipo de 24 UMS.
+- **Capacidad:** comparación documental de observaciones y comprensión ficticias; no existe producto, servicio, equipo de campo o fuente de datos real.
+- **Bloqueos:** datos, participantes, tarifas, permisos y exactitud reales permanecen ausentes. Bloquean una validación real, no el recorrido puramente sintético.
+
+### Preguntas decisivas y resultados sintéticos
+
+| Pregunta | Resultado sintético | Evidencia referenciada | Consecuencia dentro del caso |
+|---|---|---|---|
+| ¿La sombra cambia lo suficiente entre alternativas? | Cuatro de seis tramos inventados superan el umbral ficticio definido antes de observarlos | `synthetic-observation-r1` | Permite evaluar comunicación de incertidumbre; no prueba variación real |
+| ¿Puede comunicarse incertidumbre sin parecer garantía? | Una primera redacción fue malinterpretada por dos de cinco participantes ficticios; una revisión con rango y aviso fue interpretada correctamente por cinco de cinco | `synthetic-interpretation-r1` y `synthetic-interpretation-r2` | Conserva la segunda redacción como condición de definición |
+| ¿La alternativa manual alcanza el aprendizaje con menor costo? | La comparación manual cubre las preguntas por 8 UMS frente a 24 UMS del prototipo ficticio | [`finops.md#escenarios-y-supuestos`](./finops.md#escenarios-y-supuestos) | Descarta el prototipo para la primera validación |
+
+### Resultados sintéticos
+
+El registro responde las tres preguntas dentro del escenario, consume 8 de las 10 UMS ficticias autorizadas y conserva la incertidumbre. No se incurrió gasto real ni se obtuvo evidencia externa. `gate-evidence-001` resume estos resultados sin ampliar su alcance.
+
+## Definición sintética
+
+`definition-r1` se construye sobre `exploration-record-001` y no reemplaza sus evidencias.
+
+- **Propuesta de valor:** comparar rutas ficticias por rango de sombra y procedencia, mostrando la incertidumbre antes de cualquier elección.
+- **Vía de validación:** repetir primero la alternativa manual con criterios definidos y comprobar que la persona distingue estimación de garantía.
+- **Alternativas:** no intervenir, publicar información estática o construir un prototipo. La definición elige la prueba manual como menor costo suficiente.
+- **Definición acotada:** una comparación documental de un área y horario sintéticos; excluye recomendaciones reales, operación y despliegue.
+- **Criterio de gate:** cada pregunta decisiva tiene resultado y evidencia sintéticos, el escenario permanece dentro del presupuesto autorizado y los bloqueos reales se declaran como límites, no como hechos resueltos.
+
+## Planificación sintética
+
+Esta sección es la única fuente editable del estado de trabajo del caso.
+
+| Campo | Valor |
+|---|---|
+| `planningId` | `planning-r1` |
+| `workStatus` | `planned` |
+| `ownerRef` | `synthetic-role-product-owner` |
+| `sourceRevision` | `initiative-r4` |
+| `scope` | Preparar la validación documental limitada por `definition-r1`; no operar un producto real |
 
 ## Interrupción y reanudación
 
@@ -50,17 +98,68 @@ El caso simula un corte después de conservar `graduation-decision-001` y antes 
 
 ## Registros propios de este caso
 
-Esta tabla es la fuente documental de las decisiones y evidencias sintéticas breves. Los documentos de iniciativa y FinOps las referencian; no mantienen una segunda redacción editable.
+Esta sección es la fuente documental de las decisiones, la asesoría y la evidencia sintética breve. Las vistas de propuesta, iniciativa y FinOps las enlazan; cualquier resumen fuera de aquí es derivado y no se edita de forma independiente.
 
-| Registro | Naturaleza | Revisión evaluada | Autoridad o productor | Alcance y límite |
-|---|---|---|---|---|
-| `send-decision-001` | Decisión | `proposal-r1` | Autor ficticio de la propuesta | Autoriza consulta al consejo, no ingreso |
-| `council-report-001` | Asesoría | `proposal-r1` | Consejo ficticio | Recomienda y explicita incertidumbre; no aprueba |
-| `admission-decision-001` | Decisión | `proposal-r1` y `council-report-001` | `synthetic-role-portfolio-owner` | Registra la idea, no autoriza exploración ni gasto |
-| `reference-architecture-r1` | Modelo propuesto | `initiative-r1` | Brix ficticio | Base de estimación, no implementación aprobada |
-| `budget-decision-001` | Decisión | `reference-architecture-r1` y `finops-r1` | `synthetic-role-portfolio-owner` | Autoriza solo la exploración y sus límites ficticios |
-| `gate-evidence-001` | Evidencia sintética | `exploration-record-001` | Productor ficticio declarado | Sustenta la definición dentro del caso; no prueba hechos reales |
-| `graduation-decision-001` | Decisión | `initiative-r3`, `definition-r1` y `gate-evidence-001` | `synthetic-role-portfolio-owner` | Gradúa y asigna PO; no autoriza otra fase o gasto |
+### send-decision-001
+
+- **Fecha sintética:** 2026-01-02.
+- **Autoridad:** `synthetic-author-001`.
+- **Revisión evaluada:** `proposal-r1`.
+- **Veredicto:** autorizar la consulta al consejo.
+- **Fundamento:** obtener asesoría sobre incertidumbre y alternativa de menor costo antes de decidir ingreso.
+- **Evidencia:** revisión humana ficticia de `proposal-r1`.
+- **Riesgos pendientes:** fuentes y beneficiarios reales no verificados.
+- **No autoriza:** ingreso, exploración, gasto o graduación.
+
+### council-report-001
+
+- **Fecha sintética:** 2026-01-03.
+- **Productor:** consejo ficticio.
+- **Revisión analizada:** `proposal-r1`.
+- **Hallazgo:** la propuesta no define todavía un umbral de diferencia ni demuestra que un prototipo aporte más aprendizaje que la observación manual.
+- **Recomendación:** si la propuesta ingresa, explorar primero la alternativa manual y probar la comprensión de la incertidumbre.
+- **Límites:** asesoría basada solo en material sintético; no es evidencia externa, admisión ni autorización de gasto.
+
+### admission-decision-001
+
+- **Fecha sintética:** 2026-01-04.
+- **Autoridad:** `synthetic-role-portfolio-owner`.
+- **Revisión evaluada:** `proposal-r1` y `council-report-001`.
+- **Veredicto:** admitir la propuesta y asignar `synthetic-initiative-001` dentro de `synthetic-cellar-001`.
+- **Fundamento:** conservar identidad y contexto mientras se evalúa la alternativa manual recomendada.
+- **Evidencia:** propuesta revisada y asesoría con límites explícitos.
+- **Riesgos pendientes:** problema, datos y personas reales sin verificar.
+- **No autoriza:** exploración, presupuesto, producto o graduación.
+
+### budget-decision-001
+
+- **Fecha sintética:** 2026-01-06.
+- **Autoridad:** `synthetic-role-portfolio-owner`.
+- **Revisión evaluada:** `initiative-r1`, `reference-architecture-r1` y `finops-r1`.
+- **Veredicto:** autorizar `scenario-manual-r1` durante `synthetic-period-001`, con límite documental de 10 UMS.
+- **Fundamento:** es la alternativa de menor costo que puede responder las preguntas decisivas del caso.
+- **Evidencia:** comparación de escenarios de [`finops-r1`](./finops.md#escenarios-y-supuestos).
+- **Riesgos pendientes:** unidades, tarifas y esfuerzo son inventados; no existe enforcement.
+- **No autoriza:** `scenario-prototype-r1`, dinero real, ampliación, despliegue o fase posterior.
+
+### gate-evidence-001
+
+- **Fecha sintética:** 2026-01-08.
+- **Productor:** `synthetic-exploration-producer`.
+- **Origen:** [`exploration-record-001`](#exploración-sintética), incluidas `synthetic-observation-r1` y `synthetic-interpretation-r2`.
+- **Afirmación sustentada:** dentro del escenario ficticio, la alternativa manual responde las tres preguntas decisivas y permite construir `definition-r1` sin usar el prototipo.
+- **Límites:** no sustenta eficacia, costo, seguridad o necesidad reales y no constituye aprobación.
+
+### graduation-decision-001
+
+- **Fecha sintética:** 2026-01-09.
+- **Autoridad:** `synthetic-role-portfolio-owner`.
+- **Revisión evaluada:** `initiative-r3`, `definition-r1` y `gate-evidence-001`.
+- **Veredicto:** graduar la misma identidad a `kind=project`, publicar el nombre visible «Rutas frescas» y asignar `synthetic-role-product-owner`.
+- **Fundamento:** el gate sintético tiene preguntas respondidas, alternativa elegida y límites explícitos.
+- **Evidencia:** `gate-evidence-001` y definición acotada.
+- **Riesgos pendientes:** validación real ausente y reparto detallado entre responsable y PO pendiente.
+- **No autoriza:** gasto, operación real, otra fase o sustitución de `ownerRef`.
 
 ## Índice de iniciativas
 
@@ -87,7 +186,7 @@ Los enlaces forman parte del índice del caso y deben resolver dentro de esta ca
 - Los 28 campos conceptuales del modelo mínimo tienen una fila trazable en [`coverage.md`](./coverage.md).
 - La línea base dejó 14 brechas de representación en la plantilla general; la plantilla alineada y [`initiative.md`](./initiative.md) exponen esas referencias sin mover sus fuentes propietarias.
 - `synthetic-cellar-001 + synthetic-initiative-001` permanece estable al renombrar, explorar y graduar.
-- `lifecycleState=graduated` y el estado `planned` referenciado por `workStatusRef` son dimensiones distintas.
+- `lifecycleState=graduated` y el estado referenciado por `workStatusRef` son dimensiones distintas y tienen fuentes separadas.
 - Consulta al consejo, reporte, admisión, presupuesto y graduación quedan como decisiones o asesorías diferentes, con revisiones y límites explícitos.
 - Los diez contraejemplos tienen un fallo documental esperado. Esto demuestra cobertura del caso, no controles ejecutables.
 
