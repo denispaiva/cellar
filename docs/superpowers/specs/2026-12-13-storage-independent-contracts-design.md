@@ -159,9 +159,9 @@ Los nombres siguientes son conceptuales y no fijan nombres de funciones, rutas o
 
 **Entrada conceptual.** Identidad compuesta, `revisionRef` exacto, principal, deadline y versión del contrato.
 
-**Precondiciones.** Permiso de lectura sobre la iniciativa y revisión solicitadas.
+**Precondiciones.** Permiso de lectura sobre la iniciativa y revisión solicitadas. Ese permiso no concede por inferencia acceso a referencias, recibos o a la condición de revisión activa.
 
-**Resultado favorable.** La revisión inmutable, sus referencias y sus recibos de verificación pertinentes; indica si continúa activa sin sustituir la revisión pedida por otra.
+**Resultado favorable.** La revisión inmutable y solo los componentes que el principal puede conocer. Las referencias, los recibos y la indicación de revisión activa se autorizan o redactan por separado; la redacción no sustituye la revisión pedida por otra ni permite inferir el componente oculto. Si el principal no puede conocer siquiera la existencia de un componente, se preserva `not-found-or-hidden`.
 
 **Límites.** No existe selector implícito `latest` en esta operación. El índice o una consulta de localización futura puede informar la revisión activa, pero una decisión reproducible debe nombrar la revisión exacta.
 
@@ -215,7 +215,7 @@ El recibo de resolución registra qué se comprobó y cuándo. No convierte una 
 
 **Entrada conceptual.** Identidad, revisión `gate-ready` esperada, decisión de graduación, definición y evidencia de gate, `productOwnerRef`, perfil adoptado, destino de planificación preparado o especificación conceptual para crearlo, `operationId`, principal y deadline.
 
-**Precondiciones.** La revisión evaluada es la activa o existe un recibo pendiente que ya la validó; el responsable del portfolio emitió una decisión aplicable que asigna PO; no se exige aceptación adicional del PO en este alcance; el perfil permite graduar; misión, visión, alcance, autoridad y referencias mínimas son verificables; no existe otra graduación comprometida ni otra planificación activa para el resultado.
+**Precondiciones.** La revisión evaluada es la activa al iniciar o existe un recibo pendiente que ya la validó; el responsable del portfolio emitió una decisión aplicable que asigna PO; no se exige aceptación adicional del PO en este alcance; el perfil permite graduar; misión, visión, alcance, autoridad y referencias mínimas son verificables; no existe otra graduación comprometida ni otra planificación activa para el resultado. Un recibo pendiente no reserva silenciosamente la revisión activa: la publicación debe volver a comprobarla o poseer exclusión equivalente.
 
 **Secuencia semántica.** La implementación debe poder demostrar estos estados sin estar obligada a persistirlos con esos nombres:
 
@@ -223,6 +223,8 @@ El recibo de resolución registra qué se comprobó y cuándo. No convierte una 
 2. `validated`: fija revisión, decisión, perfil, autoridad y recibos de referencia evaluados.
 3. `prepared`: la revisión sucesora y la planificación están listas pero todavía no son fuentes activas visibles.
 4. `committed`: publica indivisiblemente la revisión con `kind=project`, `lifecycleState=graduated`, `productOwnerRef` e historia conservada, junto con el único puntero activo de planificación.
+
+**Control de concurrencia al commit.** La publicación usa compare-and-swap sobre la revisión activa o una reserva con fencing equivalente que impide que una revisión distinta se publique entre validación y commit. Si una actualización ordinaria gana antes del commit, la graduación termina en `revision-conflict` sin publicar revisión ni planificación activa; reanudar exige revalidar la nueva revisión y, ante un cambio material, obtener una nueva decisión aplicable.
 
 Un rechazo de precondición termina sin efectos activos. Un fallo después de `accepted` conserva un estado pendiente reanudable. El consumidor repite la misma operación; no crea otra decisión, iniciativa, acta o planificación.
 
@@ -263,7 +265,7 @@ El solicitante no puede autoasignarse `ownerRef`, `productOwnerRef` o autoridad 
 
 En este alcance, el responsable del portfolio admite, decide transiciones del tramo de idea y gradúa; la decisión de graduación asigna al PO. No se exige aceptación adicional del PO. Las competencias posteriores entre responsable y PO continúan pendientes de decisión humana y no se infieren aquí.
 
-Leer una iniciativa, resolver una referencia y revelar la revisión activa pueden tener permisos distintos. Cuando revelar existencia ampliaría acceso, el contrato devuelve `not-found-or-hidden`; los registros internos conservan la causa exacta para auditoría autorizada.
+Leer una iniciativa, resolver una referencia, conocer un recibo y revelar la revisión activa pueden tener permisos distintos. La implementación evalúa cada componente por separado y redacta el que no esté autorizado, sin usar el permiso de lectura de la revisión como permiso transitivo. Cuando revelar existencia ampliaría acceso, el contrato devuelve `not-found-or-hidden`; los registros internos conservan la causa exacta para auditoría autorizada.
 
 ## Integridad referencial
 
@@ -340,7 +342,7 @@ Si esos datos se distribuyen físicamente, el adaptador debe usar reserva, exclu
 - Después de aceptar y antes de preparar, el recibo conserva la intención y la causa; reanudar vuelve a validar dependencias que puedan haber cambiado sin sustituir la revisión evaluada.
 - Después de preparar, reanudar reutiliza artefactos reservados cuya integridad coincide. Si no coincide, bloquea con `integrity-mismatch` y no los reescribe silenciosamente.
 - Después de commit, cualquier reintento devuelve el mismo resultado terminal.
-- Una operación competidora sobre la revisión base puede ganar antes de la preparación. La perdedora termina en `revision-conflict` sin publicar.
+- Una operación competidora sobre la revisión base puede ganar en cualquier momento antes del commit. La publicación compara la revisión activa o verifica su fencing; la perdedora termina en `revision-conflict` sin publicar, aunque ya hubiera alcanzado `prepared`.
 - Una decisión cuya revisión cambió materialmente no puede recuperarse aplicándola a la nueva revisión; requiere una nueva decisión.
 - `invariant-violation` bloquea las escrituras del objeto afectado hasta reconciliación autorizada. La lectura histórica segura continúa cuando el adaptador puede demostrarla.
 
@@ -363,6 +365,8 @@ Una futura implementación solo podrá declararse conforme si demuestra, sobre u
 13. Dos graduaciones concurrentes sobre la misma revisión producen como máximo un commit.
 14. Un timeout informa si la operación no fue aceptada, sigue pendiente o debe reconciliarse; nunca afirma éxito sin recibo terminal.
 15. Un principal con permiso técnico pero sin autoridad aplicable, y uno con decisión válida pero sin permiso técnico, son rechazados por razones distintas sin efectos.
+16. Una lectura autorizada de la revisión no revela referencias, recibos ni la revisión activa cuando esos componentes requieren permisos ausentes; cada uno se redacta o devuelve `not-found-or-hidden` sin filtrar su existencia.
+17. Una actualización ordinaria que compite con una graduación y gana la revisión activa antes del commit provoca `revision-conflict`; la graduación no publica y solo puede continuar tras revalidación o nueva decisión cuando corresponda.
 
 La demostración lógica de este documento no prueba una implementación. Cada adaptador deberá publicar la evidencia, alcance y límites de sus pruebas.
 

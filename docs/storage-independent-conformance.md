@@ -21,12 +21,14 @@ La [especificación de contratos semánticos](./superpowers/specs/2026-12-13-sto
 | Nivel | Evidencia mínima | Afirmación permitida | Afirmación prohibida |
 |---|---|---|---|
 | `E0 · Coherencia documental` | Fuentes enlazadas, criterios y contraejemplos trazables | El diseño representa el comportamiento esperado | Existe un control ejecutable |
-| `E1 · Conformidad de adaptador` | Un adaptador autorizado supera la matriz completa bajo versión y entorno identificados | Ese adaptador se comportó conforme dentro del alcance probado | Cellar es portable entre almacenamientos |
-| `E2 · Portabilidad sustentada` | Al menos dos adaptadores independientes superan la misma matriz y se comparan límites | La semántica fue portable entre los adaptadores y condiciones probados | Funciona con cualquier almacenamiento o entorno |
+| `E1 · Conformidad de adaptador` | Un adaptador autorizado cubre el baseline, la trazabilidad contractual completa aplicable y la matriz negativa bajo versión y entorno identificados | Ese adaptador se comportó conforme dentro del alcance probado | Cellar es portable entre almacenamientos |
+| `E2 · Portabilidad sustentada` | Al menos dos adaptadores independientes con diferencias de almacenamiento materialmente relevantes cubren `E1` y comparan límites | La semántica fue portable entre las implementaciones y condiciones exactas probadas | Funciona con cualquier almacenamiento o entorno |
 
-Para sustentar `E2` se necesitan al menos dos adaptadores independientes. Son independientes cuando no comparten el mismo camino de persistencia y no son configuraciones, drivers superficiales o wrappers de una implementación común. Pueden compartir la especificación y la suite de conformidad: lo que no pueden compartir es la ejecución cuya independencia se pretende probar. La revisión debe registrar el fundamento y los límites de esa independencia antes de aceptar `E2`.
+Para sustentar `E2` se necesitan al menos dos adaptadores independientes. Son independientes cuando no comparten el mismo camino de persistencia y no son configuraciones, drivers superficiales o wrappers de una implementación común. Además deben exhibir diferencias de almacenamiento materialmente relevantes para la propiedad evaluada, como modelos distintos de atomicidad, consistencia o fallo, sin exigir aquí una tecnología concreta. Pueden compartir la especificación y la suite de conformidad: lo que no pueden compartir es la ejecución cuya independencia se pretende probar. La revisión debe registrar el fundamento y los límites de esa independencia antes de aceptar `E2`; si la diferencia material no puede demostrarse, la afirmación se limita exactamente a las implementaciones y condiciones probadas y no se generaliza como independencia del almacenamiento.
 
 Superar un nivel no prueba los siguientes. Dos resultados `E1` tampoco producen automáticamente `E2`: una comparación explícita debe comprobar que evaluaron la misma revisión contractual y matriz, explicar las diferencias de entorno y limitar la afirmación a lo realmente comparable.
+
+Los quince criterios originales son un baseline necesario pero no suficiente para `E1`. La trazabilidad de cobertura debe relacionar escenarios y evidencia con cada operación, invariante, resultado y familia de error aplicable de la especificación, además de sus criterios negativos posteriores, sin copiar su semántica. Si falta cobertura trazable, la afirmación se limita a los criterios efectivamente probados y no puede usar el veredicto completo `E1`.
 
 ## Unidad y paquete de evidencia
 
@@ -50,18 +52,20 @@ El paquete reúne esas unidades, la matriz completa, los fallos y el veredicto. 
 
 ## Matriz mínima de escenarios
 
-Los escenarios remiten a los quince [criterios de aceptación canónicos](./superpowers/specs/2026-12-13-storage-independent-contracts-design.md#verificación-y-criterios-de-aceptación); esta matriz agrupa la evidencia requerida sin reescribir su semántica.
+Los escenarios remiten a los [criterios de aceptación canónicos](./superpowers/specs/2026-12-13-storage-independent-contracts-design.md#verificación-y-criterios-de-aceptación). Los quince criterios originales forman el baseline; los criterios negativos agregados y el mapa de cobertura contractual completan la evaluación sin reescribir su semántica.
 
 | Categoría | Criterios canónicos | Evidencia que debe quedar visible |
 |---|---|---|
 | Identidad, pertenencia y revisiones | 1, 2 y 8 | Identidad compuesta, revisión esperada, revisión activa y ausencia de sucesora indebida |
-| Admisión, decisiones y autoridad | 3, 4, 5 y 15 | Autoridad, permiso técnico, decisión, evidencia y efectos rechazados |
+| Admisión, decisiones y autoridad | 3, 4, 5, 15 y 16 | Autoridad, permisos independientes por componente, decisión, evidencia, redacciones y efectos rechazados |
 | Ciclo y estado de trabajo | 6 y 7 | Estado de ciclo, referencia al trabajo e historia de `ownerRef` y `productOwnerRef` |
 | Referencias e integridad | 9 | Destino, revisión o integridad, procedencia y fallo verificable |
 | Idempotencia y reintentos | 11, 12 y 14 | Identidad e intención de operación, recibo anterior y estado tras timeout |
-| Interrupciones y concurrencia | 10 y 13 | Corte inyectado, reserva no activa, revisión publicada y planificación activa única |
+| Interrupciones y concurrencia | 10, 13 y 17 | Corte inyectado, carrera con actualización ordinaria, revisión publicada y planificación activa única |
 
 Cada escenario debe conservar estas columnas conceptuales: `scenarioId`, criterio canónico enlazado, preparación, acción o corte, resultado observable, efectos prohibidos, evidencia capturada, entorno, adaptador y veredicto. Los nombres facilitan trazabilidad; no fijan un esquema de datos.
+
+El mapa de cobertura agrega, para cada elemento aplicable, referencia a operación, invariante, resultado o familia de error; escenarios favorables y negativos; evidencia capturada; adaptador; entorno y veredicto. Una fila ausente queda `no evaluado`, no cubierta por proximidad con otro criterio.
 
 La matriz incluye caminos favorables y fallos pertinentes: conflictos de revisión, referencias inválidas, timeouts, dependencias no disponibles, resultado incierto, graduaciones concurrentes y cortes después de `accepted`, `validated`, `prepared` y `committed`.
 
@@ -78,6 +82,9 @@ La matriz incluye caminos favorables y fallos pertinentes: conflictos de revisi�
 | Referencia mutable aceptada como verificable | Integridad referencial | Revisión inmutable, digest o prueba equivalente según el uso |
 | Dos planificaciones activas temporalmente y luego compensadas | Publicación consistente | Evidencia de que nunca coexistieron como activas |
 | Decisión de dominio usada como credencial técnica | Autorización | Comprobaciones separadas de autenticación, permiso y autoridad |
+| Lectura de revisión usada para revelar componentes con permisos distintos | Confidencialidad de referencias, recibos o revisión activa | Pruebas negativas por componente, redacción independiente y `not-found-or-hidden` cuando revelar existencia ampliaría acceso |
+| Graduación reanudada que publica después de que una actualización ordinaria ganó la revisión activa | Concurrencia, autoridad de la decisión y publicación consistente | Carrera observada, compare-and-swap o fencing y resultado `revision-conflict` sin publicación |
+| Dos implementaciones separadas sin diferencias de almacenamiento materialmente relevantes presentadas como independencia del almacenamiento | Alcance de `E2` | Diferencias materiales revisadas o afirmación limitada a las implementaciones exactas probadas |
 | Resultado sin revisión, entorno, límites o revisor identificados | Cualquier veredicto favorable | Paquete completo, reproducible y revisado dentro del alcance declarado |
 
 Un contraejemplo permanece visible aunque después se corrija. La nueva evidencia se agrega con identidad y revisión propias; no reescribe el fallo para mejorar el veredicto.
