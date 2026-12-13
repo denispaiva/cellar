@@ -8,7 +8,7 @@ Conservar el contexto desde la preparación de una propuesta hasta su ingreso co
 
 ## Relación con contratos y conformidad
 
-Este documento es la fuente de la información conceptual y de su aparición progresiva. La [especificación aprobada](./superpowers/specs/2026-12-13-storage-independent-contracts-design.md) es la fuente de la semántica de operaciones, resultados, errores e invariantes. El [diseño de evidencia](./storage-independent-conformance.md) define los niveles y requisitos para evaluar conformidad y portabilidad.
+Este documento es la fuente de la información conceptual y de su aparición progresiva. La [especificación aprobada](./superpowers/specs/2026-12-13-storage-independent-contracts-design.md) es la fuente de la semántica de operaciones, resultados, errores e invariantes. El [diseño de evidencia](./storage-independent-conformance.md) define los niveles y requisitos para evaluar conformidad y portabilidad. [VCX-D089](https://github.com/denispaiva/vcx/blob/973de21dc1c3a32b6549b975e59d3d641b195ef5/docs/decisions/README.md) es la fuente canónica del gobierno conceptual de custodia, competencias y contrato público.
 
 Enlazar esas fuentes no adopta una tecnología ni convierte una propuesta en control ejecutable. Si aparece una contradicción, se corrige en la fuente propietaria del dato, comportamiento o evidencia y las demás conservan el enlace; no se sincronizan mediante copias editables.
 
@@ -39,7 +39,7 @@ El índice del Cellar guarda identidades y ubicaciones; no replica el estado com
 | `displayName` | Nombre visible; cambiarlo no cambia la identidad | Registro de iniciativa |
 | `kind` | `idea` o `project`; cambia solo al completar la graduación | Registro de iniciativa |
 | `ownerRef` | Autoridad responsable del propósito y decisiones: el responsable del portfolio mientras es idea; no se sobrescribe al graduar | Asignación explícita, referenciada desde la iniciativa |
-| `productOwnerRef` | PO del proyecto, asignado en la decisión de graduar; requerido para publicar `kind=project`. Coexiste con `ownerRef` y ambas asignaciones se conservan como historia; qué decisiones corresponden a cada autoridad se precisa con el traspaso, pendiente | Decisión de graduación referenciada desde la iniciativa |
+| `productOwnerRef` | PO del proyecto, asignado en la decisión de graduar; requerido para publicar `kind=project`. Coexiste con `ownerRef` y ambas asignaciones se conservan como historia; VCX-D089 fija el reparto conceptual de competencias sin implementar su aplicación | Decisión de graduación referenciada desde la iniciativa |
 | `captureRef` | Palabras originales, problema y primera validación; requerido al registrar | Captura preservada; los refinamientos posteriores no la reescriben |
 | `submissionRef` | Procedencia del proceso de preparación, requerido al ingresar por `/idea` | Registro de preparación con fuentes y revisiones |
 | `ideaDocumentRef` | Documento Markdown revisado y enviado al consejo | Contexto de idea según la plantilla adoptada; una fuente activa |
@@ -72,7 +72,7 @@ Después del registro se construye FinOps desde una arquitectura de referencia p
 
 `lifecycleState` no reemplaza el estado de un roadmap: un proyecto puede conservar el antecedente `graduated` y tener trabajo `planned` o `active` según su seguimiento. Una idea lista para gate no se convierte por ello en proyecto.
 
-La propuesta usa una sola identidad de iniciativa durante el recorrido. Al graduar, el contexto de proyecto referencia su captura, su decisión y la asignación del PO; la exploración se conserva como historia y no como una segunda iniciativa activa. Desde entonces Cellar conduce el proyecto bajo el método de Blends; el traspaso concreto está pendiente de diseño. Este es un criterio del diseño pendiente de aprobación, no una migración de IDs existentes.
+La propuesta usa una sola identidad de iniciativa durante el recorrido. Al graduar, el contexto de proyecto referencia su captura, su decisión y la asignación del PO; la exploración se conserva como historia y no como una segunda iniciativa activa. Desde entonces Cellar conduce el proyecto bajo el método de Blends. VCX-D089 fija el reparto conceptual entre responsable del portfolio y PO; los permisos y mecanismos ejecutables que lo apliquen siguen pendientes. Esto no migra IDs existentes.
 
 ## Decisión y evidencia
 

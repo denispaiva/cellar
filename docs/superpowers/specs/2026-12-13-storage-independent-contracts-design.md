@@ -22,6 +22,7 @@ El alcance autorizado es formalizar y verificar esta especificación documental 
 - La revisión `cb94b7fb58b1427d6413e1e17a71989a6fdefc4d` de [interoperabilidad de VCX](https://github.com/denispaiva/vcx/blob/cb94b7fb58b1427d6413e1e17a71989a6fdefc4d/docs/architecture/interoperability.md) asigna a Cellar identidad, estructura y operaciones de portfolio, y exige que cada interfaz declare propósito, versión, entradas, resultados, errores, efectos y permisos.
 - La misma revisión de la [matriz de responsabilidades](https://github.com/denispaiva/vcx/blob/cb94b7fb58b1427d6413e1e17a71989a6fdefc4d/docs/architecture/responsibility-matrix.md) conserva el método en Blends, la custodia y conducción en Cellar y la autoridad humana en el responsable del portfolio o PO según el tramo.
 - El [registro de decisiones de VCX](https://github.com/denispaiva/vcx/blob/cb94b7fb58b1427d6413e1e17a71989a6fdefc4d/docs/decisions/README.md) en esa revisión conserva la autoridad y consecuencias de VCX-D020, VCX-D029, VCX-D053 y VCX-D063; citarlo aquí no concede permisos nuevos.
+- [VCX-D089](https://github.com/denispaiva/vcx/blob/973de21dc1c3a32b6549b975e59d3d641b195ef5/docs/decisions/README.md) resuelve documentalmente el gobierno conceptual de custodia, las competencias posteriores a graduación y los cambios incompatibles del contrato público; no implementa esos mecanismos ni resuelve H-04, T-01 o T-02.
 - La revisión `3ebef6775cda5a9c20e1694b0a0004b76c1807c1` del [recorrido de Blends](https://github.com/denispaiva/blends/blob/3ebef6775cda5a9c20e1694b0a0004b76c1807c1/docs/idea-to-project.md) exige que la graduación sea identificable, reanudable y consistente, sin dos fuentes activas de seguimiento.
 
 Fijar esas revisiones hace reproducible el fundamento; no adopta silenciosamente futuras modificaciones ni convierte documentos externos en fuentes editables de este contrato.
@@ -263,7 +264,7 @@ La decisión de permitir un efecto requiere tres comprobaciones independientes:
 
 El solicitante no puede autoasignarse `ownerRef`, `productOwnerRef` o autoridad mediante el payload. Una decisión preservada en Cellar no crea su autenticidad; debe resolver a una asignación aplicable.
 
-En este alcance, el responsable del portfolio admite, decide transiciones del tramo de idea y gradúa; la decisión de graduación asigna al PO. No se exige aceptación adicional del PO. Las competencias posteriores entre responsable y PO continúan pendientes de decisión humana y no se infieren aquí.
+En este alcance, el responsable del portfolio admite, decide transiciones del tramo de idea y gradúa; la decisión de graduación asigna al PO. No se exige aceptación adicional del PO. VCX-D089 fija el reparto conceptual posterior entre responsable y PO; esta especificación no implementa la autenticación, los permisos ni el enforcement que deberán aplicarlo.
 
 Leer una iniciativa, resolver una referencia, conocer un recibo y revelar la revisión activa pueden tener permisos distintos. La implementación evalúa cada componente por separado y redacta el que no esté autorizado, sin usar el permiso de lectura de la revisión como permiso transitivo. Cuando revelar existencia ampliaría acceso, el contrato devuelve `not-found-or-hidden`; los registros internos conservan la causa exacta para auditoría autorizada.
 
@@ -290,7 +291,7 @@ Se mantienen cuatro ejes separados:
 3. **`revisionRef` de iniciativa:** identifica contenido de una iniciativa concreta.
 4. **Revisión o integridad de referencia:** identifica el destino exacto evaluado.
 
-Agregar información opcional o un nuevo error recuperable puede ser compatible si consumidores anteriores pueden conservar su comportamiento seguro. Cambiar una precondición, efecto, invariante, significado de un resultado o requisito obligatorio es incompatible y exige una versión pública nueva y una decisión de adopción. Una actualización de producto no actualiza silenciosamente el perfil de una instancia.
+Agregar información opcional o un nuevo error recuperable puede ser compatible si consumidores anteriores pueden conservar su comportamiento seguro. Conforme a VCX-D089, cambiar una precondición, efecto, invariante, significado de un resultado o requisito obligatorio es incompatible y exige una versión pública mayor nueva, evaluación de impacto, migración o recuperación y convivencia o retiro declarados. Cada instancia adopta la nueva versión de forma explícita; una actualización de producto no actualiza silenciosamente su contrato o perfil.
 
 La representación y política concreta de versiones se decidirán al elegir el primer contrato ejecutable; esta propuesta fija solo la obligación de declararlas y negociarlas explícitamente.
 
@@ -377,13 +378,13 @@ La demostración lógica de este documento no prueba una implementación. Cada a
 - Cellar controla la revisión activa y el puntero activo de planificación dentro de un mismo límite lógico de consistencia; el contenido de planificación puede residir fuera.
 - La graduación registra el PO asignado por el responsable del portfolio y no exige una aceptación adicional en esta etapa.
 
-## Decisiones humanas que permanecen abiertas
+## Decisiones y concreciones que permanecen abiertas
 
 - Qué versión concreta del método y perfil de gobierno adopta cada instancia y cómo se aprueba su actualización.
-- Qué competencias exactas conserva el responsable del portfolio y cuáles ejerce el PO después de graduar.
-- Quién es la autoridad designada para aprobar versiones incompatibles del contrato público de Cellar.
+- La identidad personal de la autoridad designada para aprobar versiones incompatibles del contrato público de Cellar.
 - Qué primera instancia y adaptador se autorizan para una prueba ejecutable, con qué datos, recuperación y aislamiento.
 - Qué tecnología, protocolo, formato, presupuestos de espera y política de retención concretos se adoptan al implementar.
+- Qué objetivos concretos de pérdida y tiempo de recuperación adopta cada instancia.
 - Cuándo una evidencia o referencia externa exige preservación propia además de identidad e integridad verificables.
 
 Estas decisiones no impiden revisar la semántica. Sí impiden declarar un contrato ejecutable listo para operar una instancia real.

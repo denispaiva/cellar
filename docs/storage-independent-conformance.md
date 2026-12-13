@@ -91,16 +91,18 @@ Un contraejemplo permanece visible aunque después se corrija. La nueva evidenci
 
 ## Gates humanos y tecnológicos
 
-| Gate | Tipo | Decisión pendiente | Qué bloquea | Autoridad requerida |
-|---|---|---|---|---|
-| `H-01` | Humano | Significado operativo de custodia y recuperación | Criterios de preservación, restauración y evidencia de recuperación | Responsable humano designado para custodia |
-| `H-02` | Humano | Competencias entre portfolio-owner y PO | Matriz de autorización posterior a graduación | Autoridad de gobierno del portfolio y proyectos |
-| `H-03` | Humano | Autoridad para cambios incompatibles | Versionado público, deprecación y adopción | Responsable designado del contrato |
-| `H-04` | Humano | Primera instancia y primer adaptador autorizados | Cualquier prueba ejecutable con datos y entorno concretos | Responsable de la instancia y del producto |
-| `T-01` | Tecnológico con aprobación humana | Lenguaje, backend, protocolo, esquema, CLI y proveedor aplicables | Plan de implementación y harness | Autoridad del producto dentro del alcance autorizado |
-| `T-02` | Tecnológico con aprobación humana | Plazos, límites de espera, reintentos y retención | Oráculos de timeout, deduplicación y expiración | Responsables operativos y del contrato |
+Esta tabla es la única vista local del estado de los gates. Enlaza la fuente canónica de los cierres documentales y no copia su decisión completa.
 
-Cerrar un gate exige registrar autoridad, objeto, revisión, alcance y qué no autoriza. El cierre de uno no resuelve los demás. Una recomendación técnica o un resultado favorable no reemplaza la decisión humana competente.
+| Gate | Tipo | Estado | Fuente o decisión pendiente | Alcance o bloqueo vigente | Autoridad requerida |
+|---|---|---|---|---|---|
+| `H-01` | Humano | Resuelto documentalmente el 2026-12-13; mecanismos no implementados | [VCX-D089 · revisión `973de21dc1c3a32b6549b975e59d3d641b195ef5`](https://github.com/denispaiva/vcx/blob/973de21dc1c3a32b6549b975e59d3d641b195ef5/docs/decisions/README.md) | Fija el gobierno conceptual de custodia y recuperación; no fija objetivos concretos por instancia ni demuestra preservación o restauración | Responsable humano designado para custodia |
+| `H-02` | Humano | Resuelto documentalmente el 2026-12-13; mecanismos no implementados | [VCX-D089 · revisión `973de21dc1c3a32b6549b975e59d3d641b195ef5`](https://github.com/denispaiva/vcx/blob/973de21dc1c3a32b6549b975e59d3d641b195ef5/docs/decisions/README.md) | Fija el reparto conceptual entre responsable del portfolio y PO; no implementa autenticación, permisos ni enforcement | Autoridad de gobierno del portfolio y proyectos |
+| `H-03` | Humano | Resuelto documentalmente el 2026-12-13; mecanismos no implementados | [VCX-D089 · revisión `973de21dc1c3a32b6549b975e59d3d641b195ef5`](https://github.com/denispaiva/vcx/blob/973de21dc1c3a32b6549b975e59d3d641b195ef5/docs/decisions/README.md) | Fija el gobierno conceptual de cambios incompatibles; no identifica a la persona con autoridad ni implementa mecanismos de versionado o migración | Responsable designado del contrato |
+| `H-04` | Humano | Pendiente | Primera instancia y primer adaptador autorizados | Bloquea cualquier prueba ejecutable con datos y entorno concretos | Responsable de la instancia y del producto |
+| `T-01` | Tecnológico con aprobación humana | Pendiente | Lenguaje, backend, protocolo, esquema, CLI y proveedor aplicables | Bloquea el plan de implementación y el harness | Autoridad del producto dentro del alcance autorizado |
+| `T-02` | Tecnológico con aprobación humana | Pendiente | Plazos, límites de espera, reintentos y retención | Bloquea oráculos de timeout, deduplicación y expiración | Responsables operativos y del contrato |
+
+Cerrar un gate exige registrar autoridad, objeto, revisión, alcance y qué no autoriza. Los cierres documentales de VCX-D089 satisfacen esa exigencia solo para el gobierno conceptual de H-01, H-02 y H-03: no producen controles ejecutables ni resuelven los gates restantes. Una recomendación técnica o un resultado favorable no reemplaza la decisión humana competente.
 
 ## Veredictos y revisión
 
@@ -121,4 +123,4 @@ Un fallo no se retira para obtener un resultado favorable. Una excepción identi
 
 Este documento alcanza `E0` solo cuando sus enlaces, categorías, contraejemplos y gates hayan sido revisados junto con las fuentes canónicas. No produce `E1` ni `E2`.
 
-Un plan ejecutable para `E1` permanece bloqueado hasta resolver los gates aplicables y autorizar un adaptador y entorno concretos. Aun si ese adaptador resulta conforme, la portabilidad permanece bloqueada hasta disponer de un segundo adaptador independiente y comparar ambos resultados bajo la misma semántica.
+Un plan ejecutable para `E1` permanece bloqueado por H-04, T-01 y T-02 hasta autorizar un adaptador y entorno concretos y resolver las elecciones tecnológicas y operativas aplicables. Aun si ese adaptador resulta conforme, la portabilidad permanece bloqueada hasta disponer de un segundo adaptador independiente y comparar ambos resultados bajo la misma semántica.
