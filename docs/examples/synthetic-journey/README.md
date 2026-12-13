@@ -78,4 +78,39 @@ El índice identifica y localiza; el estado completo pertenece a la fuente de la
 - [`finops.md`](./finops.md): estimación y presupuesto separados.
 - [`coverage.md`](./coverage.md): matriz, contraejemplos y veredicto.
 
-Los enlaces a artefactos posteriores forman parte del índice previsto y quedarán resueltos al completar el caso.
+Los enlaces forman parte del índice del caso y deben resolver dentro de esta carpeta.
+
+## Veredicto de la validación
+
+### Hechos comprobados
+
+- Los 28 campos conceptuales del modelo mínimo tienen una fila trazable en [`coverage.md`](./coverage.md).
+- La línea base dejó 14 brechas de representación en la plantilla general; la plantilla alineada y [`initiative.md`](./initiative.md) exponen esas referencias sin mover sus fuentes propietarias.
+- `synthetic-cellar-001 + synthetic-initiative-001` permanece estable al renombrar, explorar y graduar.
+- `lifecycleState=graduated` y el estado `planned` referenciado por `workStatusRef` son dimensiones distintas.
+- Consulta al consejo, reporte, admisión, presupuesto y graduación quedan como decisiones o asesorías diferentes, con revisiones y límites explícitos.
+- Los diez contraejemplos tienen un fallo documental esperado. Esto demuestra cobertura del caso, no controles ejecutables.
+
+### Brechas pendientes
+
+- No existen contratos ejecutables para identidad, revisiones, autoridad, integridad referencial o transiciones.
+- No se han demostrado aislamiento entre instancias, permisos, detección de conflictos, recuperación ni idempotencia.
+- El traspaso detallado de competencias entre `ownerRef` y `productOwnerRef` sigue dependiendo de una decisión externa.
+- Las revisiones fijadas de VCX y Blends son fotografías reproducibles; este caso no las adopta ni resuelve su evolución.
+
+### Hipótesis
+
+- La estructura documental podría servir como entrada para contratos portables, pero el caso no demuestra qué formato o adaptador conviene.
+- Una interfaz futura podría aplicar las mismas reglas desde CLI y conversación, pero no existe evidencia para elegir esos adaptadores.
+- La interrupción descrita parece recuperable bajo comparación de revisión; falta probarla sobre un almacenamiento autorizado.
+
+### Operaciones necesarias para contratos futuros
+
+1. Registrar una iniciativa admitida preservando `submissionRef` y asignando identidad dentro de `cellarId`.
+2. Leer una iniciativa por identidad compuesta y `revisionRef`.
+3. Actualizar desde una revisión esperada y rechazar conflictos sin sobrescribir otra revisión.
+4. Transicionar `lifecycleState` solo con autoridad, decisión y evidencia aplicables a la revisión evaluada.
+5. Resolver y comprobar referencias sin convertir el índice o la matriz en fuentes paralelas.
+6. Reanudar una graduación interrumpida sin duplicar la iniciativa ni activar dos planificaciones.
+
+Estas operaciones describen comportamiento observable. No eligen protocolo, backend, formato persistente ni separación ejecutable de custodia y conducción.

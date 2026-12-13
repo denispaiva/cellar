@@ -1,17 +1,32 @@
 # Rutas frescas
 
-**Caso completamente ficticio; no representa una iniciativa, evidencia o autorización real.** Este documento instancia sin ampliaciones la plantilla general vigente en la línea base `b33adcc`; sus ausencias se evaluarán antes de modificarla.
+**Caso completamente ficticio; no representa una iniciativa, evidencia o autorización real.** Este documento reinstancia la plantilla general después de medir sus brechas en la línea base `b33adcc`; la comparación se conserva en [`coverage.md`](./coverage.md).
 
 ## Identidad
 
 | Campo | Valor | Significado |
 |---|---|---|
 | `initiativeId` | `synthetic-initiative-001` | Identidad estable; es la misma asignada al admitir la propuesta |
+| `displayName` | Título de este documento | Nombre visible «Rutas frescas»; cambiarlo no modifica la identidad |
 | `kind` | `project` | Resultado de `graduation-decision-001` |
 | `cellarId` | `synthetic-cellar-001` | Portfolio ficticio propietario |
-| `owner` | `synthetic-role-portfolio-owner` | Responsable del propósito y las decisiones previas conservado en la historia |
-| `status` | `graduated` | Estado del ciclo según la plantilla de base |
+| `ownerRef` | `synthetic-role-portfolio-owner` | Responsable del propósito y las decisiones previas conservado en la historia |
+| `productOwnerRef` | `synthetic-role-product-owner` | PO asignado por `graduation-decision-001`; coexiste con `ownerRef` |
+| `lifecycleState` | `graduated` | Estado del ciclo; no es el estado del trabajo planificado |
+| `revisionRef` | `initiative-r4` | Revisión activa del contexto sintético |
 | `codeRef` | No existe | El caso no crea ni presupone un repositorio de código |
+
+## Procedencia
+
+| Campo | Referencia canónica |
+|---|---|
+| `captureRef` | `capture-r1`, conservada en [`proposal.md#explicación-original`](./proposal.md#explicación-original) |
+| `submissionRef` | `synthetic-submission-001` en [`proposal.md`](./proposal.md) |
+| `ideaDocumentRef` | [`proposal.md`](./proposal.md), revisión `proposal-r1` |
+| `councilReportRef` | `council-report-001` en [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso) |
+| `admissionDecisionRef` | `admission-decision-001` en [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso) |
+
+Estas referencias conservan captura, preparación, asesoría y admisión sin copiar su contenido como otra fuente editable.
 
 ## Misión
 
@@ -31,17 +46,29 @@ La propuesta ingresó como «Mapa de sombra peatonal» mediante `admission-decis
 
 La planificación ficticia está en `planning-r1` con estado de trabajo `planned`. Ese estado no reemplaza el antecedente de ciclo `graduated`. El corte y la reanudación se describen en el [registro del caso](./README.md#interrupción-y-reanudación); no constituyen recuperación ejecutable.
 
+## Preparación y evolución
+
+| Campo | Referencia canónica |
+|---|---|
+| `referenceArchitectureRef` | `reference-architecture-r1` en [`finops.md#base-y-revisiones`](./finops.md#base-y-revisiones) |
+| `finopsRef` | [`finops.md`](./finops.md), revisión `finops-r1` |
+| `budgetDecisionRef` | `budget-decision-001` en [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso) |
+| `workStatusRef` | `planning-r1`, estado `planned`, localizado por [`README.md#recorrido`](./README.md#recorrido) |
+| `explorationRef` | `exploration-record-001`, localizado por [`README.md#recorrido`](./README.md#recorrido) |
+| `definitionRef` | `definition-r1`, localizado por [`README.md#recorrido`](./README.md#recorrido) |
+
+Arquitectura, estimación y presupuesto no cambian por sí solos el ciclo. `workStatusRef` referencia el estado de planificación sin copiarlo como otro estado editable.
+
 ## Fuentes de trabajo
 
-| Tema | Referencia canónica |
+| Campo | Referencia canónica |
 |---|---|
-| Roadmap y planificación | `planning-r1`, localizado por el [registro del recorrido](./README.md#recorrido) |
-| Backlog | No aplica todavía; no se crea un archivo vacío |
-| Arquitectura y dependencias | [`finops.md#base-y-revisiones`](./finops.md#base-y-revisiones), que referencia `reference-architecture-r1` |
-| Decisiones | [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso) |
-| Evidencia | `gate-evidence-001` en [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso) |
-| Continuidad entre sesiones | [`README.md#interrupción-y-reanudación`](./README.md#interrupción-y-reanudación) |
-| Gobierno y autoridad adoptados | [`cellar.md`](./cellar.md); no hay perfil ejecutable adoptado |
+| `planningRef` | `planning-r1`, localizado por el [registro del recorrido](./README.md#recorrido) |
+| `backlogRef` | No aplica todavía; no se crea un archivo vacío |
+| `decisionRefs` | [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso) |
+| `evidenceRefs` | `gate-evidence-001` en [`README.md#registros-propios-de-este-caso`](./README.md#registros-propios-de-este-caso) |
+| `handoffRef` | [`README.md#interrupción-y-reanudación`](./README.md#interrupción-y-reanudación) |
+| `governanceRef` | [`cellar.md`](./cellar.md); no hay perfil ejecutable adoptado |
 
 Las referencias identifican sus fuentes; este documento no copia sus decisiones, evidencia, estimaciones ni estado de trabajo.
 

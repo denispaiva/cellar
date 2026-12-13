@@ -32,7 +32,7 @@ Uso manual: copiar solo la plantilla requerida al destino que se haya acordado, 
 
 ## Estado y contexto
 
-El [modelo mínimo de iniciativa](docs/initiative-model.md) precisa la información del [primer recorrido Cellar–Blends](https://github.com/denispaiva/vcx/blob/main/docs/superpowers/specs/2026-10-30-cellar-blends-first-journey-design.md). Es una propuesta para revisar; las plantillas actuales aún no implementan todos esos campos o condiciones.
+El [modelo mínimo de iniciativa](docs/initiative-model.md) precisa la información del [primer recorrido Cellar–Blends](https://github.com/denispaiva/vcx/blob/main/docs/superpowers/specs/2026-10-30-cellar-blends-first-journey-design.md). Sigue siendo una propuesta para revisar. El [recorrido sintético](docs/examples/synthetic-journey/README.md) comprobó la representación de sus 28 campos conceptuales y motivó la alineación de la plantilla general; no demuestra contratos, permisos, aislamiento o recuperación ejecutables.
 
 La propuesta de idea usa su plantilla específica durante el [ingreso](https://github.com/denispaiva/blends/blob/main/docs/idea-intake.md). El registro en Cellar ocurre después de revisar el reporte del consejo y recibir la confirmación humana; un borrador aún no aceptado no figura como iniciativa activa, aunque se custodie, y puede prepararse sin haber elegido todavía la instancia de destino.
 
@@ -45,20 +45,21 @@ Para trabajar: leer este documento y [AGENTS.md](AGENTS.md). Consultar [interope
 | Tema | Fuente canónica y situación |
 |---|---|
 | Identidad, ciclo y referencias de iniciativas | [Modelo mínimo](docs/initiative-model.md), propuesto; todavía no es un esquema ejecutable |
-| Material utilizable hoy | Plantillas manuales enlazadas arriba; la plantilla general de iniciativa todavía no representa todo el modelo mínimo |
+| Material utilizable hoy | Plantillas manuales enlazadas arriba y [caso sintético](docs/examples/synthetic-journey/README.md); su cobertura es documental, no un esquema ejecutable |
 | Interfaces y responsabilidades | [Interoperabilidad](https://github.com/denispaiva/vcx/blob/main/docs/architecture/interoperability.md) y [matriz](https://github.com/denispaiva/vcx/blob/main/docs/architecture/responsibility-matrix.md), propuestas compartidas |
 | Autoridad y asuntos abiertos | [Decisiones](https://github.com/denispaiva/vcx/blob/main/docs/decisions/README.md); no hay todavía una instancia propietaria de su seguimiento |
 | Trabajo documental de esta etapa | [Plan de curación](https://github.com/denispaiva/vcx/blob/main/docs/superpowers/plans/2026-10-30-blends-cellar-curation.md); su evidencia se conserva en el [reporte](https://github.com/denispaiva/vcx/blob/main/docs/superpowers/reports/2026-10-30-blends-cellar-curation.md) |
+| Validación del modelo mínimo | [Diseño](docs/superpowers/specs/2026-12-12-synthetic-journey-design.md), [plan](docs/superpowers/plans/2026-12-12-synthetic-journey.md) y [matriz de cobertura](docs/examples/synthetic-journey/coverage.md) locales |
 
 Blends será consumidor de la información de Cellar para coordinar el tramo de idea; no es un requisito para leer y conservar su contexto documental. Brix recibe entradas explícitas y produce instrumentos o resultados que la instancia puede custodiar. Cellar no redefine el método de Blends ni absorbe las capacidades internas de Brix. La independencia ejecutable y el aislamiento entre instancias siguen sin demostrarse.
 
 La autoridad sobre propósito y decisiones concretas debe asignarse explícitamente cuando se organice su seguimiento: el responsable del portfolio en las ideas y el PO del proyecto desde la graduación, conservando ambas asignaciones. La ubicación de primer nivel no resuelve esa asignación ni crea un roadmap. Tampoco se han elegido backend, formato persistente o versión ejecutable del producto.
 
-## Próximo entregable propuesto
+## Resultado actual y próximo paso propuesto
 
-Alinear las plantillas de Cellar e iniciativa con el modelo mínimo mediante un caso sintético, antes de implementar almacenamiento. Se considerará aceptable cuando permita representar identidad estable, procedencia, revisiones, decisiones y referencias de ingreso y graduación, separando ciclo de vida y estado de trabajo, con una única fuente activa por dato.
+El [caso sintético](docs/examples/synthetic-journey/README.md) representa identidad estable, procedencia, revisiones, decisiones y referencias de ingreso y graduación, separando ciclo de vida y estado de trabajo. La [matriz](docs/examples/synthetic-journey/coverage.md) conserva las brechas de la línea base, su cobertura final y los límites de lo demostrado.
 
-Este entregable requiere un alcance posterior: no se ejecuta por la curación de esta entrada. El modelo y los contratos conservan su condición de propuestas. El código de cada proyecto vive en su propio repositorio, según VCX-D029; las decisiones sobre primera instancia y propiedad canónica se mantienen en el registro compartido, sin listas de estado paralelas.
+El próximo paso propuesto es diseñar contratos independientes del almacenamiento para registrar, leer y actualizar por identidad y revisión, transicionar con autoridad, resolver referencias y reanudar una graduación interrumpida. Ese alcance requiere diseño y aprobación posteriores: este resultado no selecciona backend, protocolo, formato persistente o versión ejecutable. El código de cada proyecto vive en su propio repositorio, según VCX-D029; las decisiones sobre primera instancia y propiedad canónica se mantienen en el registro compartido, sin listas de estado paralelas.
 
 ## Licencia
 
