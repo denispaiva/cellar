@@ -1,12 +1,18 @@
 # Diseño de contratos de Cellar independientes del almacenamiento
 
-Fecha: 2026-12-13. Estado: propuesta formal para revisión humana; el enfoque y las decisiones de alcance fueron confirmados el 2026-12-13. Este documento no autoriza implementar un backend, protocolo, esquema persistente, CLI, proveedor ni contrato ejecutable.
+Fecha: 2026-12-13. Estado: especificación documental formalizada para revisión humana; las cuatro decisiones de diseño de este documento fueron aprobadas el 2026-12-13 sobre la revisión base `2b349fb`. Esta aprobación no autoriza implementar un backend, protocolo, esquema persistente, CLI, proveedor ni contrato ejecutable.
 
 ## Intención
 
 Definir la semántica observable mínima con la que Cellar registra, lee y evoluciona una iniciativa sin depender de cómo o dónde se almacena. El diseño parte del recorrido sintético y convierte sus brechas ejecutables en obligaciones de contrato: identidad y revisión, autoridad, integridad referencial, conflictos, idempotencia, espera acotada y recuperación.
 
 El contrato pertenece al producto Cellar porque organiza y protege operaciones de portfolio. Consume el método versionado de Blends para decidir qué transiciones son admisibles, pero no copia ni redefine sus reglas. Una instancia conserva sus asignaciones, decisiones y fuentes; el contrato no le concede autoridad nueva.
+
+## Aprobación y alcance de esta etapa
+
+La aprobación humana registrada el 2026-12-13 identifica como objeto el diseño presentado en el registro conversacional indicado por el humano como respuesta de índice 85, sobre la revisión base `2b349fb`. Aprueba como bloque las cuatro decisiones enumeradas en [Decisiones confirmadas para este diseño](#decisiones-confirmadas-para-este-diseño).
+
+El alcance autorizado es formalizar y verificar esta especificación documental en `docs/superpowers/specs/`. Quedan fuera de esa autorización la implementación ejecutable, las elecciones de backend, protocolo, esquema o CLI, la preparación de un plan, la apertura de un pull request, la fusión y la resolución por inferencia de decisiones humanas nuevas.
 
 ## Evidencia y autoridad de las fuentes
 
@@ -379,4 +385,4 @@ Estas decisiones no impiden revisar la semántica. Sí impiden declarar un contr
 
 ## Resultado de esta etapa y siguiente límite
 
-El resultado esperado es una propuesta documental revisable y un plan posterior separado. El plan podrá preparar documentación canónica, escenarios de conformidad y decisiones de implementación, pero no autoriza código, esquemas, endpoints, CLI, proveedor ni escrituras sobre un portfolio real. Cualquier ejecución requiere autorización humana posterior sobre la revisión exacta del plan y el alcance elegido.
+El resultado de esta etapa es esta especificación documental revisable. El siguiente paso es su revisión humana; no se prepara ni conserva un plan en el alcance actual. Cualquier plan o ejecución posterior requiere una autorización humana nueva que identifique objeto, revisión y alcance, y no se infiere de la aprobación registrada aquí.
